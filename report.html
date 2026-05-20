@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natural Medicine Center — Online Presence Audit & Growth Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --terracotta: #9C5D3C;
+      --terracotta-light: #b8795a;
+      --olive: #6E6B41;
+      --olive-light: #8a8755;
+      --mustard: #B07E1E;
+      --charcoal: #1C1712;
+      --cream: #D1C7B5;
+      --cream-light: #EDE8DF;
+      --cream-pale: #F7F4EF;
+      --off-white: #FAF8F4;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--off-white);
+      color: var(--charcoal);
+      line-height: 1.7;
+    }
+
+    /* HEADER */
+    .report-header {
+      background: var(--charcoal);
+      padding: 70px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .report-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(156,93,60,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .agency-label {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.6;
+      margin-bottom: 24px;
+    }
+    .report-title {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-size: clamp(34px, 5.5vw, 58px);
+      color: var(--off-white);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .report-title em {
+      font-style: italic;
+      color: var(--cream);
+    }
+    .report-subtitle {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--cream);
+      opacity: 0.7;
+      letter-spacing: 1.5px;
+      margin-top: 20px;
+    }
+    .header-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--terracotta);
+      margin: 24px auto 0;
+      opacity: 0.6;
+    }
+
+    /* INTRO CALLOUT */
+    .intro-section {
+      background: var(--terracotta);
+      padding: 44px 40px;
+      text-align: center;
+    }
+    .intro-inner { max-width: 720px; margin: 0 auto; }
+    .intro-text {
+      font-family: 'Cormorant', serif;
+      font-style: italic;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 300;
+      color: var(--off-white);
+      line-height: 1.65;
+    }
+
+    /* SCORES */
+    .scores-section {
+      background: var(--cream-pale);
+      padding: 70px 40px;
+    }
+    .scores-inner { max-width: 960px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 12px;
+    }
+    .section-heading {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-size: clamp(30px, 4.5vw, 48px);
+      color: var(--charcoal);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .section-heading em { font-style: italic; }
+    .section-intro {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--charcoal);
+      opacity: 0.7;
+      max-width: 620px;
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .score-card {
+      background: white;
+      border: 1px solid var(--cream);
+      padding: 32px 28px 28px;
+    }
+    .score-pillar {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 14px;
+    }
+    .score-number {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-size: 56px;
+      color: var(--charcoal);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .score-number span { font-size: 20px; opacity: 0.35; }
+    .score-bar-track {
+      height: 2px;
+      background: var(--cream-light);
+      margin: 16px 0 12px;
+    }
+    .score-bar-fill { height: 100%; background: var(--terracotta); }
+    .score-label {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--charcoal);
+      opacity: 0.6;
+      line-height: 1.4;
+    }
+
+    /* GAPS */
+    .gaps-section {
+      background: var(--charcoal);
+      padding: 70px 40px;
+    }
+    .gaps-inner { max-width: 960px; margin: 0 auto; }
+    .gaps-section .section-label { color: var(--cream); opacity: 0.55; }
+    .gaps-section .section-heading { color: var(--off-white); }
+    .gaps-section .section-intro { color: var(--cream); opacity: 0.65; }
+    .gaps-grid { display: grid; gap: 16px; margin-top: 44px; }
+    .gap-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 32px 36px;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .gap-number {
+      font-family: 'Cormorant', serif;
+      font-size: 44px;
+      font-weight: 300;
+      color: var(--terracotta);
+      line-height: 1;
+      opacity: 0.8;
+    }
+    .gap-meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .gap-pillar-tag {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.55;
+    }
+    .gap-impact-tag {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+    }
+    .impact-critical { background: rgba(156,93,60,0.25); color: #e8a07a; }
+    .impact-high { background: rgba(176,126,30,0.25); color: #d4a84b; }
+    .impact-medium { background: rgba(110,107,65,0.25); color: #a8a56e; }
+    .gap-title {
+      font-family: 'Cormorant', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--off-white);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .gap-description {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--cream);
+      opacity: 0.7;
+      line-height: 1.85;
+    }
+
+    /* ROADMAP */
+    .roadmap-section {
+      background: var(--cream-pale);
+      padding: 70px 40px;
+    }
+    .roadmap-inner { max-width: 960px; margin: 0 auto; }
+    .roadmap-phases {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .phase-card {
+      background: white;
+      border: 1px solid var(--cream);
+      border-top: 3px solid var(--terracotta);
+      padding: 36px 32px;
+    }
+    .phase-number {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+    .phase-title {
+      font-family: 'Cormorant', serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .phase-months {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--olive);
+      opacity: 0.75;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--cream-light);
+    }
+    .phase-items { list-style: none; padding: 0; }
+    .phase-items li {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--charcoal);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--cream-light);
+      line-height: 1.5;
+      display: flex;
+      gap: 10px;
+    }
+    .phase-items li:last-child { border-bottom: none; }
+    .phase-items li::before {
+      content: '—';
+      color: var(--terracotta);
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--charcoal);
+      padding: 80px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(156,93,60,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-inner { max-width: 580px; margin: 0 auto; position: relative; }
+    .cta-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 20px;
+    }
+    .cta-heading {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(30px, 4.5vw, 50px);
+      font-weight: 300;
+      color: var(--off-white);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .cta-heading em { font-style: italic; }
+    .cta-text {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      margin: 24px 0 36px;
+      line-height: 1.9;
+    }
+    .cta-email {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--off-white);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 16px 36px;
+      text-decoration: none;
+    }
+
+    /* FOOTER */
+    .report-footer {
+      background: var(--charcoal);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 28px 40px;
+      text-align: center;
+    }
+    .footer-text {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--cream);
+      opacity: 0.4;
+    }
+
+    @media (max-width: 768px) {
+      .scores-grid { grid-template-columns: repeat(2, 1fr); }
+      .roadmap-phases { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .report-header, .intro-section, .scores-section,
+      .gaps-section, .roadmap-section, .cta-section, .report-footer { padding: 48px 24px; }
+      .scores-grid { grid-template-columns: 1fr 1fr; }
+      .gap-card { grid-template-columns: 1fr; gap: 10px; }
+      .gap-number { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="report-header">
+    <p class="agency-label">Prepared by OnEarth Agency</p>
+    <h1 class="report-title">Natural Medicine Center<br><em>Online Presence Audit</em></h1>
+    <p class="report-subtitle">Houston, TX &nbsp;·&nbsp; Dr. Bob Rakowski, DC, CCN, DACBN, DIBAK &nbsp;·&nbsp; May 2026</p>
+    <div class="header-divider"></div>
+  </header>
+
+  <section class="intro-section">
+    <div class="intro-inner">
+      <p class="intro-text">"The gap between Dr. Rakowski's actual authority and his online discoverability is the defining finding of this audit — and the largest single opportunity."</p>
+    </div>
+  </section>
+
+  <section class="scores-section">
+    <div class="scores-inner">
+      <p class="section-label">The Six Pillars</p>
+      <h2 class="section-heading">Where you stand<br><em>right now.</em></h2>
+      <p class="section-intro">Every functional medicine practice has six pillars that determine how many patients find them, trust them, and book. Here is how Natural Medicine Center scores today.</p>
+
+      <div class="scores-grid">
+
+        <div class="score-card">
+          <p class="score-pillar">Website</p>
+          <div class="score-number">5<span>/10</span></div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:50%"></div></div>
+          <p class="score-label">Functional but underperforming — no condition pages, blog inactive</p>
+        </div>
+
+        <div class="score-card">
+          <p class="score-pillar">Local SEO</p>
+          <div class="score-number">2<span>/10</span></div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:20%"></div></div>
+          <p class="score-label">Invisible for all key search terms beyond branded name</p>
+        </div>
+
+        <div class="score-card">
+          <p class="score-pillar">Content</p>
+          <div class="score-number">4<span>/10</span></div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:40%"></div></div>
+          <p class="score-label">Podcast and Instagram active — blog sparse, YouTube under-optimised</p>
+        </div>
+
+        <div class="score-card">
+          <p class="score-pillar">E-E-A-T</p>
+          <div class="score-number">7<span>/10</span></div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:70%"></div></div>
+          <p class="score-label">Exceptional real-world credentials — incompletely displayed online</p>
+        </div>
+
+        <div class="score-card">
+          <p class="score-pillar">Social Media</p>
+          <div class="score-number">6<span>/10</span></div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:60%"></div></div>
+          <p class="score-label">55K Instagram is a genuine asset — not connected to patient pipeline</p>
+        </div>
+
+        <div class="score-card">
+          <p class="score-pillar">Lead Capture</p>
+          <div class="score-number">3<span>/10</span></div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:30%"></div></div>
+          <p class="score-label">Lead magnets exist but booking flow is fragmented and high-friction</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="gaps-section">
+    <div class="gaps-inner">
+      <p class="section-label">The Findings</p>
+      <h2 class="section-heading">What's costing you<br><em>patients right now.</em></h2>
+      <p class="section-intro">These are not hypothetical improvements. Each gap below represents a specific, identifiable reason why patients searching for someone like Dr. Bob are choosing someone else.</p>
+
+      <div class="gaps-grid">
+
+        <div class="gap-card">
+          <div class="gap-number">01</div>
+          <div class="gap-content">
+            <div class="gap-meta">
+              <span class="gap-pillar-tag">Local SEO</span>
+              <span class="gap-impact-tag impact-critical">Critical</span>
+            </div>
+            <h3 class="gap-title">Only 17 Google reviews across 33 years of practice</h3>
+            <p class="gap-description">Natural Medicine Center has reportedly treated thousands of patients — including professional athletes — yet the Google Business Profile shows approximately 17 reviews. Review count is one of the primary signals Google uses to rank practices in local search. Competitors with a fraction of Dr. Rakowski's clinical experience are outranking him simply because they have a system for collecting reviews. This is the single highest-leverage fix available and the fastest path to improved local visibility.</p>
+          </div>
+        </div>
+
+        <div class="gap-card">
+          <div class="gap-number">02</div>
+          <div class="gap-content">
+            <div class="gap-meta">
+              <span class="gap-pillar-tag">Local SEO</span>
+              <span class="gap-impact-tag impact-critical">Critical</span>
+            </div>
+            <h3 class="gap-title">Invisible for every functional medicine search term that matters</h3>
+            <p class="gap-description">Natural Medicine Center does not appear on page one for "functional medicine Houston," "functional medicine doctor Houston," or any condition-specific search. The practice only surfaces for branded searches — meaning Dr. Rakowski is only findable by people who already know his name. Every patient who is new to functional medicine and searching for a provider in Houston is currently finding My Pure MD and Texas Center for Lifestyle Medicine instead. The absence of individual service and condition pages is the primary cause.</p>
+          </div>
+        </div>
+
+        <div class="gap-card">
+          <div class="gap-number">03</div>
+          <div class="gap-content">
+            <div class="gap-meta">
+              <span class="gap-pillar-tag">Lead Capture</span>
+              <span class="gap-impact-tag impact-critical">Critical</span>
+            </div>
+            <h3 class="gap-title">The booking path loses patients before they ever book</h3>
+            <p class="gap-description">A patient who wants to book must navigate to an external Setmore page, where they find availability limited to Wednesday and Thursday afternoons only. There is no free consultation or low-barrier first step anywhere on the site. The two lead magnets collect email addresses but there is no automated follow-up sequence moving those leads toward a booked appointment. The practice is generating interest it cannot convert.</p>
+          </div>
+        </div>
+
+        <div class="gap-card">
+          <div class="gap-number">04</div>
+          <div class="gap-content">
+            <div class="gap-meta">
+              <span class="gap-pillar-tag">Website</span>
+              <span class="gap-impact-tag impact-high">High</span>
+            </div>
+            <h3 class="gap-title">No condition-specific pages — the website is invisible to symptom-driven searches</h3>
+            <p class="gap-description">All services are listed on a single page. This means the website cannot rank for searches like "Houston chronic fatigue doctor," "functional medicine autoimmune Houston," or "hormone specialist Houston TX" — terms with high patient intent that competitors are capturing daily. Each condition Dr. Rakowski treats is an opportunity for a dedicated page that speaks to that patient's specific problem and demonstrates deep expertise in that area.</p>
+          </div>
+        </div>
+
+        <div class="gap-card">
+          <div class="gap-number">05</div>
+          <div class="gap-content">
+            <div class="gap-meta">
+              <span class="gap-pillar-tag">Social Media</span>
+              <span class="gap-impact-tag impact-high">High</span>
+            </div>
+            <h3 class="gap-title">55,000 Instagram followers are not connected to the Houston patient pipeline</h3>
+            <p class="gap-description">The Instagram following is a genuine, hard-won asset — but the content strategy is national and educational, not local and conversion-focused. There are no Houston-specific posts, no CTAs driving followers to book a consultation, and no content that bridges the gap between "I find this valuable" and "I want to become a patient." A 55K audience not converting into patients is an audience generating awareness for the profession but revenue for no one.</p>
+          </div>
+        </div>
+
+        <div class="gap-card">
+          <div class="gap-number">06</div>
+          <div class="gap-content">
+            <div class="gap-meta">
+              <span class="gap-pillar-tag">Local SEO</span>
+              <span class="gap-impact-tag impact-high">High</span>
+            </div>
+            <h3 class="gap-title">NAP inconsistency and unclaimed directory profiles are suppressing local rankings</h3>
+            <p class="gap-description">The practice address appears as both 449 and 451 Bay Area Blvd across different directory listings, and the Birdeye profile — which aggregates Google reviews — is unclaimed. These data inconsistencies send conflicting signals to Google's local ranking algorithm and reduce confidence in the listing's legitimacy. These are low-effort, high-impact fixes that compound the effect of every other improvement in this roadmap.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="roadmap-section">
+    <div class="roadmap-inner">
+      <p class="section-label">The Roadmap</p>
+      <h2 class="section-heading">Six months to a practice<br><em>that markets itself.</em></h2>
+      <p class="section-intro">Every phase is sequenced deliberately. Foundation before growth, growth before authority. This is what a structured 6-month engagement with OnEarth Agency looks like for Natural Medicine Center.</p>
+
+      <div class="roadmap-phases">
+
+        <div class="phase-card">
+          <p class="phase-number">Phase One</p>
+          <h3 class="phase-title">Foundation &amp; Visibility</h3>
+          <p class="phase-months">Months 1 – 2</p>
+          <ul class="phase-items">
+            <li>Rebuild website with conversion-optimised template</li>
+            <li>Fix NAP inconsistencies across all directories</li>
+            <li>Claim and fully optimise Google Business Profile</li>
+            <li>Launch systematic Google review collection program</li>
+            <li>Fix Setmore booking — expand availability and embed on-site</li>
+            <li>Streamline lead magnet to booking follow-up sequence</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <p class="phase-number">Phase Two</p>
+          <h3 class="phase-title">Search &amp; Content</h3>
+          <p class="phase-months">Months 3 – 4</p>
+          <ul class="phase-items">
+            <li>Build 6 condition-specific landing pages</li>
+            <li>Launch weekly blog publishing cadence</li>
+            <li>Optimise YouTube — titles, thumbnails, descriptions</li>
+            <li>Begin Google Business Profile post cadence</li>
+            <li>Connect Instagram content strategy to Houston patient CTAs</li>
+            <li>Introduce free discovery call offer on website</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <p class="phase-number">Phase Three</p>
+          <h3 class="phase-title">Authority &amp; Growth</h3>
+          <p class="phase-months">Months 5 – 6</p>
+          <ul class="phase-items">
+            <li>Book launch content strategy — connect to clinic new patient funnel</li>
+            <li>Build dedicated author and speaking page on website</li>
+            <li>Local PR — pitch Houston press on book and 33-year milestone</li>
+            <li>Consolidate Facebook to single verified practice page</li>
+            <li>Retarget Instagram audience with Houston-specific booking campaigns</li>
+            <li>Review and optimise full patient journey end-to-end</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-inner">
+      <p class="cta-label">Next Step</p>
+      <h2 class="cta-heading">Ready to talk about<br><em>what's possible?</em></h2>
+      <p class="cta-text">OnEarth Agency works exclusively with functional medicine practitioners. We handle the marketing system so you can focus on the medicine. If this report resonated, the next step is a 30-minute conversation.</p>
+      <a href="mailto:hello@onearthagency.com" class="cta-email">hello@onearthagency.com</a>
+    </div>
+  </section>
+
+  <footer class="report-footer">
+    <p class="footer-text">Prepared by OnEarth Agency &nbsp;·&nbsp; May 2026 &nbsp;·&nbsp; onearthagency.com &nbsp;·&nbsp; hello@onearthagency.com</p>
+  </footer>
+
+</body>
+</html>
